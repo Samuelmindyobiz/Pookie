@@ -512,6 +512,53 @@
       }
       .note-card .note-from { margin: 1rem 0 0; font-size: 0.875rem; color: var(--dim); }
 
+      /* Story chapters + real messages */
+      .counter {
+        display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: baseline;
+        margin-top: 1.75rem; padding: 1.25rem 1.5rem;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface);
+      }
+      .counter strong {
+        font-family: var(--font-display); font-style: italic; font-weight: 600;
+        font-size: 2.75rem; line-height: 1; color: var(--accent);
+      }
+      .counter span { color: var(--dim); max-width: 34ch; line-height: 1.55; }
+      .chapters { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+      @media (min-width: 640px) { .chapters { grid-template-columns: 1fr 1fr; } }
+      .chapter {
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); padding: 1.5rem;
+      }
+      .chapter .when {
+        margin: 0; font-size: 0.75rem; font-weight: 600;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+      }
+      .chapter h3 {
+        margin: 0.3rem 0 0; font-family: var(--font-display); font-style: italic;
+        font-weight: 600; font-size: 1.5rem; line-height: 1.2;
+      }
+      .chapter p { margin: 0.6rem 0 0; color: var(--dim); line-height: 1.65; }
+      .chat { margin-top: 1rem; display: grid; gap: 0.5rem; }
+      .bubble {
+        max-width: 88%; padding: 0.55rem 0.85rem; border-radius: 18px;
+        font-size: 0.9375rem; line-height: 1.45;
+      }
+      .bubble small { display: block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; margin-bottom: 0.15rem; }
+      .bubble.her { justify-self: start; background: var(--blush); color: var(--text); border-bottom-left-radius: 6px; }
+      .bubble.him { justify-self: end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 6px; }
+      .honest {
+        margin-top: 1.25rem; padding: 1.75rem 1.5rem; border-radius: var(--radius);
+        background: var(--plum); color: #f0dde4;
+      }
+      .honest h3 {
+        margin: 0; font-family: var(--font-display); font-style: italic;
+        font-weight: 600; font-size: 1.75rem; color: #fdf3ec;
+      }
+      .honest p { margin: 0.75rem 0 0; line-height: 1.7; }
+      .honest .bubble.her { background: rgb(255 255 255 / 0.14); color: #fdf3ec; }
+      .honest .bubble.him { background: var(--gold); color: #2b1220; }
+
       footer { padding-top: 4rem; text-align: center; }
       footer .heart-rule { margin: 0 auto; max-width: 20rem; }
       footer p {
@@ -535,13 +582,13 @@
       <div class="hero-text">
         <p class="hero-kicker">Pookie</p>
         <h1>Samuel <span class="amp">&amp;</span> Celeste</h1>
-        <p class="hero-since">getting to know each other, since January</p>
+        <p class="hero-since">since New Year's Eve — 1,517 messages and counting</p>
         <div class="heart-rule" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
         </div>
         <p class="hero-intro">
-          Our photo, a little Italian every day, and how it all began — kept
-          here, one small moment at a time.
+          Fireworks, a forgotten car door, a nickname he pretended not to like —
+          our real messages, kept here one small moment at a time.
         </p>
         <a class="hero-cta btn" href="#today-phrase">
           Today's phrase for Celeste
@@ -579,18 +626,101 @@
       <section class="block" aria-label="How we met">
         <div class="section-head">
           <h2>How we met</h2>
-          <p>The beginning of Samuel &amp; Celeste.</p>
+          <p>It started with fireworks — and a man staying in.</p>
         </div>
-        <div class="section-body story-card">
-          <p>It started in January — two people getting to know each other, one conversation at a time.</p>
-          <p>The full story is still being written. This page is where it lives while it happens.</p>
+        <div class="counter">
+          <strong>1,517</strong>
+          <span>messages between Samuel and Celeste, from the very first one on 31 December 2025 to now. This is their story, in their own words.</span>
+        </div>
+        <div class="chapters">
+          <article class="chapter">
+            <p class="when">31 December 2025</p>
+            <h3>Fireworks, from the sofa</h3>
+            <p>New Year's Eve, Berlin lighting up outside — and Samuel at home, being responsible with his daughter instead of out partying. Celeste, teasing him from the very first night, told him to enjoy it while it lasted… before the teenage years arrive.</p>
+            <div class="chat">
+              <p class="bubble her"><small>Celeste</small>enjoy her teens</p>
+            </div>
+          </article>
+          <article class="chapter">
+            <p class="when">1 January</p>
+            <h3>“Happy new year, bookie”</h3>
+            <p>Day one of the year, and already a nickname — even if it wasn't quite the right one yet. Bookie came first. Pookie would take a little longer, and a car door.</p>
+            <div class="chat">
+              <p class="bubble her"><small>Celeste</small>Happy new year bookie</p>
+            </div>
+          </article>
+          <article class="chapter">
+            <p class="when">3 January</p>
+            <h3>“We were supposed to go on a date!”</h3>
+            <p>Three days in and she was already calling him out. Samuel suggested breakfast for a first date — and Celeste, quite rightly, wanted exact details. No vague plans with this one.</p>
+            <div class="chat">
+              <p class="bubble her"><small>Celeste</small>we were supposed to go on a date!</p>
+            </div>
+          </article>
+          <article class="chapter">
+            <p class="when">January – February</p>
+            <h3>Exams, work, rescheduling</h3>
+            <p>The not-so-cute part came early: exams, shifts, plans made and moved and made again. But on 17 February, Celeste passed her exam — and Samuel was still there, cheering from the chat.</p>
+          </article>
+          <article class="chapter">
+            <p class="when">9 April</p>
+            <h3>A proper breakfast date</h3>
+            <p>Months of talking later, Samuel offered a real breakfast date for Monday the 13th. One small problem: Celeste is not a morning person. She said yes anyway.</p>
+          </article>
+          <article class="chapter">
+            <p class="when">13 April</p>
+            <h3>“I see you”</h3>
+            <p>First meeting: U-Bahnhof Berliner Straße. Samuel pulled up in his old BMW Cabrio, and somewhere between the platform and the car, months of messages became a real person standing in front of him.</p>
+            <div class="chat">
+              <p class="bubble him"><small>Samuel</small>I see you</p>
+            </div>
+          </article>
+          <article class="chapter">
+            <p class="when">13 April, minutes later</p>
+            <h3>The car door incident</h3>
+            <p>He forgot to open her car door. Celeste — raised oldschool by her grandpa — was never going to let that slide. Samuel's defence? He was simply overwhelmed.</p>
+            <div class="chat">
+              <p class="bubble him"><small>Samuel</small>I was too carried away by your presence</p>
+            </div>
+          </article>
+          <article class="chapter">
+            <p class="when">14 April</p>
+            <h3>Bookie becomes Pookie</h3>
+            <p>The day after the first date, she upgraded the nickname. Samuel pretended not to like it, then admitted he did. Her verdict: she'd decide for good depending on how the second date went.</p>
+            <div class="chat">
+              <p class="bubble her"><small>Celeste</small>who hurt u pookie?</p>
+            </div>
+          </article>
+          <article class="chapter">
+            <p class="when">April</p>
+            <h3>Earning the number</h3>
+            <p>No number handed over for free — Samuel had to guess the first digit to earn it. It starts with +49, like half of Berlin. He guessed. He earned it.</p>
+          </article>
+          <article class="chapter">
+            <p class="when">Along the way</p>
+            <h3>Joy &amp; Deya</h3>
+            <p>Two kids entered the story, and with them a new kind of plan — not just dates, but family days. Samuel had a feeling about it early on.</p>
+            <div class="chat">
+              <p class="bubble him"><small>Samuel</small>I think our kids would get along</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="honest">
+          <h3>The not-so-cute parts, too</h3>
+          <p>It wasn't all fireworks. There were long gaps between messages, exams and work that seemed to go on till infinity, mixed signals, and days where neither of them quite said what they meant.</p>
+          <p>On 7 November, Celeste explained herself honestly: confident in most things, but shy when it comes to feelings. Samuel answered the only way he knows how — with good intentions, said out loud. And when the conversation turned to love, she brought back his greatest crime:</p>
+          <div class="chat">
+            <p class="bubble her"><small>Celeste</small>couldn't even open the door for me and talking bout love in the chat</p>
+          </div>
+          <p>He still hasn't lived the door down. He's not really trying to — some jokes become part of the story.</p>
         </div>
       </section>
 
       <section class="block" aria-label="Our moments">
         <div class="section-head">
           <h2>Our moments</h2>
-          <p>Little milestones, in the order they happened.</p>
+          <p>1,517 messages, distilled — the cute ones and the honest ones.</p>
         </div>
         <div class="section-body">
           <ol class="moments">
@@ -598,9 +728,97 @@
               <span class="moment-dot" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
               </span>
-              <p class="moment-when">January</p>
-              <h3>The beginning</h3>
-              <p class="moment-note">Samuel and Celeste start getting to know each other — and neither of them is in any hurry for it to end.</p>
+              <p class="moment-when">31 Dec 2025</p>
+              <h3>Fireworks &amp; staying in</h3>
+              <p class="moment-note">First messages on New Year's Eve. Samuel home with his daughter, Celeste teasing him to “enjoy her teens” before they arrive.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">1 Jan</p>
+              <h3>Happy new year, bookie</h3>
+              <p class="moment-note">The first nickname — Bookie. Pookie was still three months and one car door away.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">3 Jan</p>
+              <h3>We were supposed to go on a date!</h3>
+              <p class="moment-note">She called him out, he suggested breakfast, she demanded exact details.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">17 Feb</p>
+              <h3>She passed her exam</h3>
+              <p class="moment-note">After weeks of exams, work and rescheduling — a win worth celebrating in the chat.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">9 Apr</p>
+              <h3>Breakfast, properly this time</h3>
+              <p class="moment-note">A real date offered for Monday the 13th, morning-person or not.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">13 Apr</p>
+              <h3>Berliner Straße, old BMW Cabrio</h3>
+              <p class="moment-note">First meeting in real life. “I see you.” Then: the forgotten car door, and “I was too carried away by your presence.”</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">14 Apr</p>
+              <h3>Who hurt u, pookie?</h3>
+              <p class="moment-note">Bookie became Pookie. He pretended not to like it. He liked it. Final verdict pending the second date.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">7 Nov</p>
+              <h3>Confident, but shy about feelings</h3>
+              <p class="moment-note">Celeste explained herself honestly; Samuel answered with good intentions — and got reminded about the door.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">11 Dec</p>
+              <h3>Mi manchi</h3>
+              <p class="moment-note">An Italian lesson in the DMs — <em>mi manchi</em>, I miss you — plus Yoruba banter, a Napoli dream, and something about her and Italy that just fits.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">13 Dec</p>
+              <h3>You, me and the kids, Saturday</h3>
+              <p class="moment-note">Joy and Deya, a family plan, and the lift-dancing clip further down this page.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">26 Dec</p>
+              <h3>U'r my plot twist</h3>
+              <p class="moment-note">She sent the reel, he answered “You are too” — and asked for a daily Italian voice note. That's why the phrase at the top of this page exists.</p>
+            </li>
+            <li>
+              <span class="moment-dot" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <p class="moment-when">27 Dec</p>
+              <h3>Ginger shots &amp; looking after him</h3>
+              <p class="moment-note">Samuel sick, Celeste prescribing ginger and a steaming hot bath from afar. Care, in message form.</p>
             </li>
             <li>
               <span class="moment-dot" aria-hidden="true">
@@ -608,15 +826,7 @@
               </span>
               <p class="moment-when">Every day</p>
               <h3>A little Italian, just for you</h3>
-              <p class="moment-note">One sweet phrase a day, in Samuel's other language — because some things sound better in Italian.</p>
-            </li>
-            <li>
-              <span class="moment-dot" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-              </span>
-              <p class="moment-when">Us</p>
-              <h3>Under pink light</h3>
-              <p class="moment-note">The photo at the top of this page — exactly as we are, no posing required.</p>
+              <p class="moment-note">One phrase a day at the top of this page — because she asked, and because some things sound better in Italian.</p>
             </li>
           </ol>
         </div>
@@ -677,21 +887,57 @@
       <section class="block" aria-label="Little notes">
         <div class="section-head">
           <h2>Little notes</h2>
-          <p>Messages worth keeping.</p>
+          <p>Real messages, worth keeping exactly as they were sent.</p>
         </div>
         <div class="section-body">
           <ul class="notes">
             <li class="note-card">
               <svg class="note-heart" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-              <blockquote>Pensavo a te e mi è venuto da sorridere.</blockquote>
-              <p class="note-translation">I was thinking of you and it made me smile.</p>
+              <blockquote>“u'r my plot twist”</blockquote>
+              <p class="note-translation">And Samuel: “You are too.”</p>
+              <p class="note-from">— Celeste, 26 December</p>
+            </li>
+            <li class="note-card">
+              <svg class="note-heart" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <blockquote>“who hurt u pookie?”</blockquote>
+              <p class="note-translation">The day Bookie became Pookie.</p>
+              <p class="note-from">— Celeste, 14 April</p>
+            </li>
+            <li class="note-card">
+              <svg class="note-heart" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <blockquote>“I was too carried away by your presence”</blockquote>
+              <p class="note-translation">His defence for the car door. Still not forgiven, still funny.</p>
+              <p class="note-from">— Samuel, 13 April</p>
+            </li>
+            <li class="note-card">
+              <svg class="note-heart" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <blockquote>“couldn't even open the door for me and talking bout love in the chat”</blockquote>
+              <p class="note-translation">The door joke, returning right on cue.</p>
+              <p class="note-from">— Celeste</p>
+            </li>
+            <li class="note-card">
+              <svg class="note-heart" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <blockquote>“I think our kids would get along”</blockquote>
+              <p class="note-translation">Joy and Deya proved him right.</p>
               <p class="note-from">— Samuel</p>
             </li>
             <li class="note-card">
               <svg class="note-heart" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-              <blockquote>Hai già fatto colazione?</blockquote>
-              <p class="note-translation">Have you had breakfast yet?</p>
-              <p class="note-from">— Samuel</p>
+              <blockquote>“You me and the kids Saturday”</blockquote>
+              <p class="note-translation">The best kind of plan.</p>
+              <p class="note-from">— 13 December</p>
+            </li>
+            <li class="note-card">
+              <svg class="note-heart" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <blockquote>“Happy new year bookie”</blockquote>
+              <p class="note-translation">Where the nicknames began.</p>
+              <p class="note-from">— Celeste, 1 January</p>
+            </li>
+            <li class="note-card">
+              <svg class="note-heart" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <blockquote>“we were supposed to go on a date!”</blockquote>
+              <p class="note-translation">Three days in, already keeping him honest.</p>
+              <p class="note-from">— Celeste, 3 January</p>
             </li>
           </ul>
         </div>
@@ -701,7 +947,7 @@
         <div class="heart-rule" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
         </div>
-        <p>Samuel &amp; Celeste — since January, and counting.</p>
+        <p>Samuel &amp; Celeste — since 31 December, and counting.</p>
       </footer>
     </main>
 
