@@ -280,6 +280,12 @@
         text-transform: uppercase;
         color: var(--accent);
       }
+      .phrase-date { margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .phrase-body { transition: opacity 0.32s ease, transform 0.32s ease; }
+      .phrase-body.is-changing { opacity: 0; transform: translateY(4px); }
+      @media (prefers-reduced-motion: reduce) {
+        .phrase-body { transition: none; }
+      }
       .phrase-italian {
         margin: 1rem 0 0;
         font-family: var(--font-display);
@@ -551,9 +557,12 @@
         aria-label="Today's Italian phrase for Celeste"
       >
         <h2>Today's Italian phrase for Celeste</h2>
-        <p class="phrase-italian" id="phrase-italian"></p>
-        <p class="phrase-english" id="phrase-english"></p>
-        <p class="phrase-say">Say it: <em id="phrase-say"></em></p>
+        <p class="phrase-date" id="phrase-date"></p>
+        <div class="phrase-body" id="phrase-body" aria-live="polite" aria-atomic="true">
+          <p class="phrase-italian" id="phrase-italian"></p>
+          <p class="phrase-english" id="phrase-english"></p>
+          <p class="phrase-say">Say it: <em id="phrase-say"></em></p>
+        </div>
         <div class="phrase-actions">
           <button type="button" class="btn btn-primary" id="copy-phrase">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
@@ -564,7 +573,7 @@
             Another one
           </button>
         </div>
-        <p class="phrase-note">A new one arrives every day — come back tomorrow, Celeste.</p>
+        <p class="phrase-note">A new phrase arrives on its own every day — come back tomorrow, Celeste.</p>
       </section>
 
       <section class="block" aria-label="How we met">
@@ -862,41 +871,167 @@
         { italian: "Buonanotte, sogna di me.", english: "Good night, dream of me.", say: "bwoh-nah-NOT-teh SON-yah dee meh" },
         { italian: "Sei la risposta a una preghiera che non sapevo di fare.", english: "You are the answer to a prayer I didn't know I was making.", say: "say lah ree-SPOS-tah ah OO-nah preh-GYEH-rah keh non sah-PEH-voh dee FAH-reh" },
         { italian: "Ogni canzone d'amore parla di te.", english: "Every love song is about you.", say: "ON-yee kan-TSOH-neh dah-MOR-eh PAR-lah dee teh" },
-        { italian: "Ti porto sempre nel cuore.", english: "I always carry you in my heart.", say: "tee POR-toh SEM-preh nel KWOR-eh" }
+        { italian: "Ti porto sempre nel cuore.", english: "I always carry you in my heart.", say: "tee POR-toh SEM-preh nel KWOR-eh" },
+        { italian: "Buongiorno, amore mio. Come hai dormito?", english: "Good morning, my love. How did you sleep?", say: "bwon-JOR-noh ah-MOR-eh MEE-oh. KOH-meh eye dor-MEE-toh" },
+        { italian: "Cosa vuoi per colazione?", english: "What would you like for breakfast?", say: "KOH-zah VWOH-ee per koh-lah-TSYOH-neh" },
+        { italian: "Prendiamo un caffè insieme oggi?", english: "Shall we have a coffee together today?", say: "pren-DYAH-moh oon kaf-FEH een-SYEH-meh OH-jee" },
+        { italian: "Come sta andando la tua giornata?", english: "How is your day going?", say: "KOH-meh stah an-DAN-doh lah TOO-ah jor-NAH-tah" },
+        { italian: "Raccontami la tua giornata.", english: "Tell me about your day.", say: "rak-KON-tah-mee lah TOO-ah jor-NAH-tah" },
+        { italian: "Ti penso sempre, anche da lontano.", english: "I always think of you, even from far away.", say: "tee PEN-soh SEM-preh AN-keh dah lon-TAH-noh" },
+        { italian: "Sei bellissima oggi.", english: "You look beautiful today.", say: "say bel-LEE-see-mah OH-jee" },
+        { italian: "Mi piace il tuo profumo.", english: "I love your perfume.", say: "mee PYAH-cheh eel TOO-oh proh-FOO-moh" },
+        { italian: "Vuoi uscire con me stasera?", english: "Would you like to go out with me tonight?", say: "VWOH-ee oo-SHEE-reh kon meh stah-SEH-rah" },
+        { italian: "Ti porto a cena fuori.", english: "I'm taking you out to dinner.", say: "tee POR-toh ah CHEH-nah FWOH-ree" },
+        { italian: "Cosa ti va di mangiare?", english: "What do you feel like eating?", say: "KOH-zah tee vah dee man-JAH-reh" },
+        { italian: "Cucino io per te stasera.", english: "I'll cook for you tonight.", say: "koo-CHEE-noh EE-oh per teh stah-SEH-rah" },
+        { italian: "Sei la mia gioia più grande.", english: "You are my greatest joy.", say: "say lah MEE-ah JOY-ah pyoo GRAN-deh" },
+        { italian: "Con te mi sento tranquillo.", english: "With you I feel at peace.", say: "kon teh mee SEN-toh tran-KWEEL-loh" },
+        { italian: "Il tuo abbraccio è il mio posto preferito.", english: "Your hug is my favourite place.", say: "eel TOO-oh ab-BRAH-choh eh eel MEE-oh POS-toh preh-feh-REE-toh" },
+        { italian: "Dammi la mano.", english: "Give me your hand.", say: "DAHM-mee lah MAH-noh" },
+        { italian: "Camminiamo insieme, senza fretta.", english: "Let's walk together, no rush.", say: "kam-mee-NYAH-moh een-SYEH-meh SEN-tsah FRET-tah" },
+        { italian: "Guardiamo il tramonto insieme.", english: "Let's watch the sunset together.", say: "gwar-DYAH-moh eel trah-MON-toh een-SYEH-meh" },
+        { italian: "Sei nei miei sogni ogni notte.", english: "You're in my dreams every night.", say: "say nay mee-AY SON-yee ON-yee NOT-teh" },
+        { italian: "Svegliarmi pensando a te è bellissimo.", english: "Waking up thinking of you is beautiful.", say: "zvel-YAR-mee pen-SAN-doh ah teh eh bel-LEE-see-moh" },
+        { italian: "Mi fai sorridere senza motivo.", english: "You make me smile for no reason.", say: "mee feye sor-REE-deh-reh SEN-tsah moh-TEE-voh" },
+        { italian: "La tua felicità è la mia.", english: "Your happiness is mine.", say: "lah TOO-ah feh-lee-chee-TAH eh lah MEE-ah" },
+        { italian: "Voglio vederti felice, sempre.", english: "I want to see you happy, always.", say: "VOL-yoh veh-DER-tee feh-LEE-cheh SEM-preh" },
+        { italian: "Sei forte e dolce allo stesso tempo.", english: "You are strong and sweet at the same time.", say: "say FOR-teh eh DOL-cheh AL-loh STES-soh TEM-poh" },
+        { italian: "Ammiro la donna che sei.", english: "I admire the woman you are.", say: "am-MEE-roh lah DON-nah keh say" },
+        { italian: "Grazie per ogni piccolo momento.", english: "Thank you for every little moment.", say: "GRAH-tsyeh per ON-yee PEE-koh-loh moh-MEN-toh" },
+        { italian: "Ogni giorno ti scelgo di nuovo.", english: "Every day I choose you again.", say: "ON-yee JOR-noh tee SHEL-goh dee NWOH-voh" },
+        { italian: "Sei il mio primo pensiero al mattino.", english: "You're my first thought in the morning.", say: "say eel MEE-oh PREE-moh pen-SYEH-roh al mat-TEE-noh" },
+        { italian: "E l'ultimo prima di dormire.", english: "And the last one before I sleep.", say: "eh LOOL-tee-moh PREE-mah dee dor-MEE-reh" },
+        { italian: "Ti scrivo perché mi manchi.", english: "I'm writing to you because I miss you.", say: "tee SKREE-voh per-KEH mee MAN-kee" },
+        { italian: "Quando ti vedo, tutto va bene.", english: "When I see you, everything is fine.", say: "KWAN-doh tee VEH-doh TOOT-toh vah BEH-neh" },
+        { italian: "Il tuo sorriso illumina la stanza.", english: "Your smile lights up the room.", say: "eel TOO-oh sor-REE-zoh eel-LOO-mee-nah lah STAN-tsah" },
+        { italian: "Balliamo? Questa canzone è per noi.", english: "Shall we dance? This song is for us.", say: "bal-LYAH-moh KWES-tah kan-TSOH-neh eh per NOY" },
+        { italian: "Sei la melodia dei miei giorni.", english: "You are the melody of my days.", say: "say lah meh-loh-DEE-ah day mee-AY JOR-nee" },
+        { italian: "Voglio invecchiare ballando con te.", english: "I want to grow old dancing with you.", say: "VOL-yoh een-vek-KYAH-reh bal-LAN-doh kon teh" },
+        { italian: "Sei casa, ovunque siamo.", english: "You are home, wherever we are.", say: "say KAH-zah oh-VOON-kweh SYAH-moh" },
+        { italian: "Con te, anche la pioggia è bella.", english: "With you, even the rain is beautiful.", say: "kon teh AN-keh lah PYOH-jah eh BEL-lah" },
+        { italian: "Facciamo una passeggiata?", english: "Shall we go for a walk?", say: "fah-CHAH-moh OO-nah pas-seh-JAH-tah" },
+        { italian: "Ti va un gelato?", english: "Do you fancy an ice cream?", say: "tee vah oon jeh-LAH-toh" },
+        { italian: "Sei dolce come il miele.", english: "You are sweet as honey.", say: "say DOL-cheh KOH-meh eel MYEH-leh" },
+        { italian: "Le tue parole mi scaldano il cuore.", english: "Your words warm my heart.", say: "leh TOO-eh pah-ROH-leh mee SKAL-dah-noh eel KWOR-eh" },
+        { italian: "Parlami di te, voglio ascoltarti.", english: "Talk to me about you, I want to listen.", say: "PAR-lah-mee dee teh VOL-yoh as-kol-TAR-tee" },
+        { italian: "Sei importante per me, davvero.", english: "You matter to me, truly.", say: "say eem-por-TAN-teh per meh dav-VEH-roh" },
+        { italian: "Non cambiare mai, sei perfetta così.", english: "Never change, you're perfect as you are.", say: "non kam-BYAH-reh MYE say per-FET-tah koh-ZEE" },
+        { italian: "Il destino ci ha fatti incontrare.", english: "Fate brought us together.", say: "eel des-TEE-noh chee ah FAHT-tee een-kon-TRAH-reh" },
+        { italian: "Da gennaio, tutto è più bello.", english: "Since January, everything is more beautiful.", say: "dah jen-NYAH-oh TOOT-toh eh pyoo BEL-loh" },
+        { italian: "Sei la mia stagione preferita.", english: "You are my favourite season.", say: "say lah MEE-ah stah-JOH-neh preh-feh-REE-tah" },
+        { italian: "Voglio costruire qualcosa di bello con te.", english: "I want to build something beautiful with you.", say: "VOL-yoh kos-troo-EE-reh kwal-KOH-zah dee BEL-loh kon teh" },
+        { italian: "Piano piano, ma insieme.", english: "Slowly, slowly, but together.", say: "PYAH-noh PYAH-noh mah een-SYEH-meh" },
+        { italian: "Ti tengo stretta, sempre.", english: "I hold you close, always.", say: "tee TEN-goh STRET-tah SEM-preh" },
+        { italian: "Sei il mio sole nelle giornate grigie.", english: "You're my sun on grey days.", say: "say eel MEE-oh SOH-leh NEL-leh jor-NAH-teh GREE-jeh" },
+        { italian: "La luna è bella, ma tu di più.", english: "The moon is beautiful, but you are more so.", say: "lah LOO-nah eh BEL-lah mah too dee pyoo" },
+        { italian: "Buona giornata, amore.", english: "Have a lovely day, love.", say: "BWOH-nah jor-NAH-tah ah-MOR-eh" },
+        { italian: "A più tardi, mi mancherai.", english: "See you later, I'll miss you.", say: "ah pyoo TAR-dee mee man-keh-RYE" },
+        { italian: "Scrivimi quando arrivi a casa.", english: "Message me when you get home.", say: "SKREE-vee-mee KWAN-doh ar-REE-vee ah KAH-zah" },
+        { italian: "Dormi bene e sogna dolce.", english: "Sleep well and dream sweetly.", say: "DOR-mee BEH-neh eh SON-yah DOL-cheh" },
+        { italian: "Sei la parte migliore di ogni giorno.", english: "You're the best part of every day.", say: "say lah PAR-teh mee-LYOR-eh dee ON-yee JOR-noh" },
+        { italian: "Il mio cuore sorride quando arrivi.", english: "My heart smiles when you arrive.", say: "eel MEE-oh KWOR-eh sor-REE-deh KWAN-doh ar-REE-vee" },
+        { italian: "Voglio farti ridere ogni giorno.", english: "I want to make you laugh every day.", say: "VOL-yoh FAR-tee REE-deh-reh ON-yee JOR-noh" },
+        { italian: "Sei un dono, Celeste.", english: "You are a gift, Celeste.", say: "say oon DOH-noh cheh-LES-teh" }
       ];
 
-      // Deterministic phrase for a calendar date: rotates daily through the bank.
+      // One phrase per calendar day, chosen by the date itself: the same
+      // phrase all day, a new one tomorrow — no refresh, no rebuild, and
+      // nobody has to update the site by hand. The bank cycles, so with
+      // 100 phrases a favourite only comes back after about three months.
+      function dayNumber(date) {
+        return Math.floor(
+          Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000
+        );
+      }
       function phraseForDate(date, offset) {
-        var start = new Date(date.getFullYear(), 0, 0);
-        var dayOfYear = Math.floor((date.getTime() - start.getTime()) / 86400000);
         var index =
-          (((dayOfYear + offset) % PHRASES.length) + PHRASES.length) % PHRASES.length;
+          (((dayNumber(date) + offset) % PHRASES.length) + PHRASES.length) %
+          PHRASES.length;
         return PHRASES[index];
+      }
+      function dayKey(date) {
+        return date.getFullYear() + "-" + date.getMonth() + "-" + date.getDate();
       }
 
       var offset = 0;
-      var today = new Date();
+      var shownDay = dayKey(new Date());
       var italianEl = document.getElementById("phrase-italian");
       var englishEl = document.getElementById("phrase-english");
       var sayEl = document.getElementById("phrase-say");
+      var dateEl = document.getElementById("phrase-date");
+      var bodyEl = document.getElementById("phrase-body");
       var copyLabel = document.getElementById("copy-label");
 
       function renderPhrase() {
-        var phrase = phraseForDate(today, offset);
+        var now = new Date();
+        shownDay = dayKey(now);
+        var phrase = phraseForDate(now, offset);
         italianEl.textContent = "“" + phrase.italian + "”";
         englishEl.textContent = phrase.english;
         sayEl.textContent = phrase.say;
+        dateEl.textContent = now.toLocaleDateString("en-GB", {
+          weekday: "long",
+          day: "numeric",
+          month: "long"
+        });
         copyLabel.textContent = "Copy phrase";
       }
+
+      // When the calendar day turns over — at midnight while the page is
+      // still open, or when a sleeping phone or tab wakes up the next
+      // day — the new day's phrase swaps in on its own.
+      function checkDayRollover() {
+        if (dayKey(new Date()) === shownDay) return false;
+        offset = 0;
+        var reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        if (reduced || !bodyEl) {
+          renderPhrase();
+          return true;
+        }
+        bodyEl.classList.add("is-changing");
+        window.setTimeout(function () {
+          renderPhrase();
+          bodyEl.classList.remove("is-changing");
+        }, 320);
+        return true;
+      }
+
+      function scheduleMidnight() {
+        var now = new Date();
+        var midnight = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate() + 1,
+          0,
+          0,
+          1
+        );
+        window.setTimeout(function () {
+          checkDayRollover();
+          scheduleMidnight();
+        }, midnight.getTime() - now.getTime());
+      }
+
       renderPhrase();
+      scheduleMidnight();
+      // Safety net for throttled timers and sleeping devices.
+      window.setInterval(checkDayRollover, 60000);
+      document.addEventListener("visibilitychange", checkDayRollover);
+      window.addEventListener("focus", checkDayRollover);
+      window.addEventListener("pageshow", checkDayRollover);
 
       document.getElementById("another-phrase").addEventListener("click", function () {
+        // Just past midnight, the new day's phrase is the fresh one.
+        if (checkDayRollover()) return;
         offset += 1;
         renderPhrase();
       });
 
       document.getElementById("copy-phrase").addEventListener("click", function () {
-        var phrase = phraseForDate(today, offset);
+        checkDayRollover();
+        var phrase = phraseForDate(new Date(), offset);
         var text = phrase.italian + "\n(" + phrase.english + ")";
         function done() {
           copyLabel.textContent = "Copied";
