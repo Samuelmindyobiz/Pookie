@@ -9,7 +9,7 @@
 <title>The Story of Samuel &amp; Celeste</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&amp;family=Jost:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&amp;family=Jost:ital,wght@0,400;0,500;0,600;1,400&amp;family=Patrick+Hand&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet" />
 <style>
 :root{color-scheme:light dark;--bg:#fdf3ec;--surface:#fffaf4;--text:#3a1a2b;--dim:#8a6d7b;--border:#eed9d2;--accent:#c94f6d;--on-accent:#fff;--plum:#2b1220;--blush:#f3d9d7;--gold:#c9a24b;--font-display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;--font-body:"Jost",system-ui,-apple-system,sans-serif;--font-hand:"Caveat","Segoe Script",cursive}
 @media(prefers-color-scheme:dark){:root{--bg:#1d0c16;--surface:#2b1220;--text:#fdf3ec;--dim:#c4a3b2;--border:#4a2438;--accent:#e87a97;--on-accent:#2b1220;--plum:#170812;--blush:#4a2438;--gold:#d9b45f}}
@@ -152,9 +152,201 @@ footer{padding-top:80px;text-align:center}
 .end-sub{margin:8px 0 0;font-size:.875rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 .end-hand{margin:20px 0 0;font-family:var(--font-hand);font-size:1.875rem;color:var(--dim)}
 .end-continue{margin:4px 0 0;font-family:var(--font-display);font-size:1.125rem;font-style:italic;color:var(--dim)}
+
+/* ===== Version navigation ===== */
+body{overflow-x:clip}
+.version-nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.version-nav-inner{margin:0 auto;max-width:72rem;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.version-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:1.15rem;font-style:italic;font-weight:600;color:var(--text);white-space:nowrap}
+.version-brand svg{color:var(--accent)}
+.version-switch{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:0 6px 18px rgb(43 18 32/.1)}
+.version-btn{border:0;background:transparent;color:var(--dim);font-family:var(--font-body);font-size:.95rem;font-weight:600;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:2.5rem;transition:background .2s ease,color .2s ease}
+.version-btn:hover{color:var(--text)}
+.version-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:0 6px 16px rgb(43 18 32/.22)}
+.version-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:560px){.version-brand{display:none}.version-switch{flex:1}.version-btn{flex:1;padding:8px 6px;font-size:.92rem}}
+#today-phrase,section.block,#our-story{scroll-margin-top:84px}
+@keyframes version-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.version-in header.cover-wrap,body.version-in main{animation:version-in .38s ease both}
+@media(prefers-reduced-motion:reduce){body.version-in header.cover-wrap,body.version-in main{animation:none}.version-btn{transition:none}}
+
+/* ===== ORIGINAL: pink, rounded, chat bubbles & timeline ===== */
+body[data-version="original"]{--bg:#ffeef4;--surface:#fff;--text:#43182c;--dim:#9a5b74;--border:#f6cdd9;--accent:#e0457b;--on-accent:#fff;--plum:#43182c;--gold:#e0457b;background-color:#ffeef4;background-image:radial-gradient(90% 55% at 50% 0%,rgb(255 182 205/.55),transparent 65%),radial-gradient(rgb(224 69 123/.13) 1.4px,transparent 1.6px);background-size:auto,24px 24px;font-family:"Quicksand",var(--font-body)}
+body[data-version="original"] .version-nav{background:rgb(255 238 244/.88);border-bottom-color:#f6cdd9}
+body[data-version="original"] .version-brand{font-family:"Quicksand",sans-serif;font-style:normal;font-weight:700}
+body[data-version="original"] .version-btn{font-family:"Quicksand",sans-serif}
+body[data-version="original"] .eyebrow{color:#e0457b;letter-spacing:.24em}
+body[data-version="original"] .ornament{color:#f08bb0}
+body[data-version="original"] .book-cover{border:0;outline:0;border-radius:36px;background:linear-gradient(160deg,#fff,#fff5f8);box-shadow:0 24px 55px rgb(224 69 123/.22);padding-top:44px}
+body[data-version="original"] .arch-frame{border:6px solid #fff;outline:0;border-radius:30px;transform:rotate(-2deg);box-shadow:0 20px 44px rgb(224 69 123/.35)}
+body[data-version="original"] .cover-photo figcaption{font-family:var(--font-hand);font-size:1.45rem;color:#c24d76}
+body[data-version="original"] .cover-text h1{font-family:"Quicksand",sans-serif;font-weight:700;letter-spacing:-.01em}
+body[data-version="original"] .cover-text h1 .amp{color:#e0457b}
+body[data-version="original"] .cover-intro{font-family:"Quicksand",sans-serif;font-style:normal;font-size:19px;color:#8a4a63}
+body[data-version="original"] .btn{font-family:"Quicksand",sans-serif;font-weight:700}
+body[data-version="original"] .btn-primary{background:linear-gradient(135deg,#f06292,#e0457b);border-color:transparent;box-shadow:0 12px 26px rgb(224 69 123/.38)}
+body[data-version="original"] .btn-gold{border:2px solid #f3a8c0;color:#c2185b;background:#fff}
+body[data-version="original"] .bookmark-page{border:2px solid #f8cbda;border-radius:28px;box-shadow:0 18px 40px rgb(224 69 123/.18)}
+body[data-version="original"] .bookmark-page::before{width:0;background:none}
+body[data-version="original"] .bookmark-page h2{font-family:"Quicksand",sans-serif;font-style:normal;font-weight:700}
+body[data-version="original"] .phrase-italian{font-family:var(--font-hand);font-weight:700;font-size:42px;color:#c2185b}
+body[data-version="original"] .phrase-italian .highlight{background:none;padding:0;color:#c2185b}
+body[data-version="original"] .btn-outline{border:2px solid #f3a8c0;color:#c2185b}
+body[data-version="original"] .section-head h2{font-family:"Quicksand",sans-serif;font-style:normal;font-weight:700}
+body[data-version="original"] .book-page{border:0;box-shadow:0 14px 34px rgb(224 69 123/.14)}
+body[data-version="original"] .stat{border-radius:22px;background:#fff}
+body[data-version="original"] .stat dd{font-family:"Quicksand",sans-serif;font-style:normal;font-weight:700;color:#e0457b;font-size:2.1rem}
+body[data-version="original"] .stat dd.small{font-size:1.25rem;color:#43182c}
+body[data-version="original"] .story-page{border-radius:28px;background:#fff8fa;padding:28px 20px}
+@media(min-width:640px){body[data-version="original"] .story-page{padding:36px}}
+body[data-version="original"] .story-page p{font-family:"Quicksand",sans-serif;font-size:16.5px;line-height:1.65;font-weight:500}
+body[data-version="original"] .story-page p:not(.story-signoff){position:relative;max-width:88%;padding:14px 18px;border-radius:20px}
+body[data-version="original"] .story-page p:not(.story-signoff):nth-of-type(odd){background:#fff;border:1px solid #f6cdd9;border-bottom-left-radius:6px;margin-right:auto}
+body[data-version="original"] .story-page p:not(.story-signoff):nth-of-type(even){background:linear-gradient(135deg,#f06292,#e0457b);color:#fff;border-bottom-right-radius:6px;margin-left:auto}
+body[data-version="original"] .drop-cap::first-letter{font-family:"Quicksand",sans-serif;font-size:1em;float:none;padding:0;color:inherit}
+body[data-version="original"] .story-signoff{font-size:1.6rem!important;color:#c24d76}
+body[data-version="original"] .filter-btn{border:2px solid #f3a8c0;background:#fff;color:#c2185b;font-family:"Quicksand",sans-serif;font-weight:700}
+body[data-version="original"] .filter-btn[aria-pressed="true"]{background:#e0457b;border-color:#e0457b;color:#fff}
+body[data-version="original"] ol.chapters{position:relative;gap:22px;padding-left:42px}
+body[data-version="original"] ol.chapters::before{content:"";position:absolute;left:16px;top:14px;bottom:14px;width:3px;border-radius:3px;background:repeating-linear-gradient(to bottom,#f08bb0 0 8px,transparent 8px 15px)}
+body[data-version="original"] .chapter{position:relative;border-radius:24px;padding:26px 24px;background:#fff}
+body[data-version="original"] .chapter::before{content:"";position:absolute;left:-35px;top:34px;width:15px;height:15px;border-radius:50%;background:#e0457b;border:3px solid #fff;box-shadow:0 0 0 2px #f3a8c0}
+body[data-version="original"] .chapter .eyebrow,body[data-version="original"] .chapter .ornament{display:none}
+body[data-version="original"] .chapter h3{text-align:left;margin-top:0;font-family:"Quicksand",sans-serif;font-style:normal;font-weight:700;font-size:1.55rem}
+body[data-version="original"] .chapter-meta{text-align:left;letter-spacing:.08em;color:#e0457b;font-weight:700;font-size:.8rem}
+body[data-version="original"] .chapter-body{font-family:"Quicksand",sans-serif;font-size:16px;line-height:1.65;font-weight:500}
+body[data-version="original"] .pullquote{text-align:left;font-family:var(--font-hand);font-size:1.7rem;font-weight:700;color:#c2185b;background:#fff0f5;border-radius:16px;border-bottom-left-radius:5px;padding:8px 16px;width:fit-content;max-width:100%}
+body[data-version="original"] .pullquote .highlight{background:none;padding:0;color:#c2185b}
+body[data-version="original"] .quote-who{font-family:"Quicksand",sans-serif;font-size:.85rem;color:#9a5b74}
+body[data-version="original"] .interlude-page{background:linear-gradient(160deg,#57203a,#33101f 75%);border:0;box-shadow:0 18px 40px rgb(67 24 44/.35);color:#ffeef4}
+body[data-version="original"] .interlude-page h3{color:#fff}
+body[data-version="original"] .interlude-meta{color:#f3a8c0}
+body[data-version="original"] .dark-body{color:#f6dbe4}
+body[data-version="original"] .break-line{color:#f06292}
+body[data-version="original"] .break-line .dashed{border-top-color:#f08bb0}
+body[data-version="original"] .break-line .quiet{font-family:var(--font-hand);font-size:1.35rem;color:#f3a8c0}
+body[data-version="original"] .break-closing{font-family:var(--font-hand);font-size:1.7rem}
+body[data-version="original"] .break-closing .highlight{background:none;color:#ffd1e0;padding:0}
+body[data-version="original"] .plate-frame{border:6px solid #fff;outline:0;border-radius:24px;box-shadow:0 18px 40px rgb(224 69 123/.25)}
+body[data-version="original"] .plate-no{display:none}
+body[data-version="original"] .plate-caption{font-family:var(--font-hand);font-size:1.6rem;text-align:center;color:#c24d76}
+body[data-version="original"] .plate-when{text-align:center}
+body[data-version="original"] .lines-page{background:transparent;box-shadow:none;padding:0}
+body[data-version="original"] ul.lines{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){body[data-version="original"] ul.lines{grid-template-columns:1fr 1fr}}
+body[data-version="original"] .line{border:0!important;border-radius:20px;padding:22px 18px;background:#fff;box-shadow:0 12px 28px rgb(224 69 123/.13)}
+body[data-version="original"] .line:nth-child(even){background:linear-gradient(135deg,#f06292,#e0457b)}
+body[data-version="original"] .line:nth-child(even) .line-text .highlight{background:none;color:#fff}
+body[data-version="original"] .line:nth-child(even) .line-from,body[data-version="original"] .line:nth-child(even) .line-heart{color:#ffd1e0}
+body[data-version="original"] .line-text{font-family:var(--font-hand);font-size:1.75rem}
+body[data-version="original"] .line-text .highlight{background:none;color:#c2185b;padding:0}
+body[data-version="original"] .end-title{font-family:"Quicksand",sans-serif;font-style:normal;font-weight:700}
+body[data-version="original"] .end-hand{color:#c24d76}
+
+/* ===== SCRAPBOOK: kraft paper, washi tape, polaroids, sticky notes ===== */
+body[data-version="scrapbook"]{--bg:#efdfc9;--surface:#fffaf0;--text:#3d2a1e;--dim:#8a6f57;--border:#ddc6a4;--accent:#c24d76;--on-accent:#fff;--plum:#2b1a12;--gold:#b07d3c;background-color:#efdfc9;background-image:radial-gradient(rgb(141 106 71/.16) 1.2px,transparent 1.4px),linear-gradient(rgb(141 106 71/.05) 1px,transparent 1px);background-size:22px 22px,100% 34px;font-family:"Patrick Hand",var(--font-body)}
+body[data-version="scrapbook"] .version-nav{background:rgb(246 232 210/.92);border-bottom:2px dashed #c9a877}
+body[data-version="scrapbook"] .version-brand{font-family:var(--font-hand);font-style:normal;font-size:1.5rem}
+body[data-version="scrapbook"] .version-switch{background:#fffaf0;border:1px solid #ddc6a4;transform:rotate(-.4deg)}
+body[data-version="scrapbook"] .version-btn{font-family:"Patrick Hand",sans-serif;font-size:1rem}
+body[data-version="scrapbook"] .version-btn[aria-pressed="true"]{background:#c24d76}
+body[data-version="scrapbook"] .eyebrow{color:#b07d3c;font-family:"Patrick Hand",sans-serif;letter-spacing:.22em}
+body[data-version="scrapbook"] .ornament{display:none}
+body[data-version="scrapbook"] .book-cover{position:relative;border:1px solid #e3cda9;outline:0;background:#fffaf0;box-shadow:0 22px 44px rgb(93 63 35/.25);transform:rotate(-.5deg)}
+body[data-version="scrapbook"] .book-cover::before,body[data-version="scrapbook"] .bookmark-page::after,body[data-version="scrapbook"] .chapter::before{content:"";position:absolute;top:-14px;left:50%;width:130px;height:30px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,rgb(244 167 194/.75) 0 10px,rgb(249 197 213/.75) 10px 20px);box-shadow:0 2px 5px rgb(93 63 35/.18);z-index:6;pointer-events:none}
+body[data-version="scrapbook"] .cover-photo{background:#fff;padding:14px 14px 8px;box-shadow:0 16px 36px rgb(93 63 35/.3);transform:rotate(2.2deg)}
+body[data-version="scrapbook"] .arch-frame{border:0;outline:0;border-radius:2px;box-shadow:none}
+body[data-version="scrapbook"] .cover-photo figcaption{font-family:var(--font-hand);font-size:1.55rem;color:#5b4232;margin-top:10px}
+body[data-version="scrapbook"] .cover-text h1{font-family:var(--font-hand);font-weight:700;font-size:58px;line-height:.95;color:#3d2a1e;overflow-wrap:break-word}
+@media(min-width:640px){body[data-version="scrapbook"] .cover-text h1{font-size:92px}}
+body[data-version="scrapbook"] .cover-text h1 .amp{color:#c24d76}
+body[data-version="scrapbook"] .cover-intro{font-family:"Patrick Hand",sans-serif;font-style:normal;font-size:19px;color:#6d5240}
+body[data-version="scrapbook"] .cover-since{font-family:"Patrick Hand",sans-serif}
+body[data-version="scrapbook"] .btn{font-family:"Patrick Hand",sans-serif;font-size:1.05rem;border-radius:6px;transform:rotate(-1deg)}
+body[data-version="scrapbook"] .btn-primary{background:#c24d76;border-color:#c24d76}
+body[data-version="scrapbook"] .btn-gold{background:#fff3a6;border-color:#e3cda9;transform:rotate(1.2deg)}
+body[data-version="scrapbook"] .bookmark-page{background:#fff3a6;border:0;box-shadow:0 16px 34px rgb(93 63 35/.28);transform:rotate(-1deg);overflow:visible}
+body[data-version="scrapbook"] .bookmark-page::before{width:0;background:none}
+body[data-version="scrapbook"] .bookmark-page::after{background:repeating-linear-gradient(45deg,rgb(168 216 190/.8) 0 10px,rgb(198 232 211/.8) 10px 20px)}
+body[data-version="scrapbook"] .bookmark-page h2{font-family:var(--font-hand);font-size:2.3rem;color:#3d2a1e}
+body[data-version="scrapbook"] .phrase-italian{font-family:var(--font-hand);font-size:44px;color:#8c2f52}
+body[data-version="scrapbook"] .phrase-italian .highlight{background:none;padding:0;color:#8c2f52}
+body[data-version="scrapbook"] .phrase-english,body[data-version="scrapbook"] .phrase-say,body[data-version="scrapbook"] .phrase-date,body[data-version="scrapbook"] .phrase-sub{color:#7a5c3e}
+body[data-version="scrapbook"] .btn-outline{background:#fffaf0;border:1px dashed #b07d3c;color:#5b4232;transform:rotate(1deg)}
+body[data-version="scrapbook"] .section-head h2{font-family:var(--font-hand);font-size:3.6rem;color:#3d2a1e}
+body[data-version="scrapbook"] .section-head .intro{font-family:"Patrick Hand",sans-serif;font-size:16px;color:#7a5c3e}
+body[data-version="scrapbook"] .book-page{border:1px solid #e3cda9;box-shadow:0 14px 30px rgb(93 63 35/.2)}
+body[data-version="scrapbook"] .stat{background:#fffaf0;border:2px dashed #c9a877}
+body[data-version="scrapbook"] .stat:nth-child(odd){transform:rotate(-1.4deg)}
+body[data-version="scrapbook"] .stat:nth-child(even){transform:rotate(1.2deg)}
+body[data-version="scrapbook"] .stat dd{font-family:var(--font-hand);font-size:2.4rem;color:#c24d76}
+body[data-version="scrapbook"] .stat dd.small{font-size:1.7rem}
+body[data-version="scrapbook"] .story-page{background:linear-gradient(to right,transparent 0 44px,rgb(194 77 118/.35) 44px 46px,transparent 46px),repeating-linear-gradient(to bottom,#fffdf4 0 31px,#d9e4ec 31px 32px);padding-left:64px}
+@media(max-width:560px){body[data-version="scrapbook"] .story-page{padding-left:52px;background:linear-gradient(to right,transparent 0 34px,rgb(194 77 118/.35) 34px 36px,transparent 36px),repeating-linear-gradient(to bottom,#fffdf4 0 31px,#d9e4ec 31px 32px)}}
+body[data-version="scrapbook"] .story-page p{font-family:"Patrick Hand",sans-serif;font-size:19px;line-height:32px;color:#43301f}
+body[data-version="scrapbook"] .drop-cap::first-letter{font-family:var(--font-hand);color:#c24d76}
+body[data-version="scrapbook"] .story-signoff{color:#c24d76}
+body[data-version="scrapbook"] .filter-btn{font-family:"Patrick Hand",sans-serif;font-size:1rem;border:1px dashed #b07d3c;background:#fffaf0;color:#7a5c3e;border-radius:4px}
+body[data-version="scrapbook"] .filter-btn:nth-child(odd){transform:rotate(-1.2deg)}
+body[data-version="scrapbook"] .filter-btn:nth-child(even){transform:rotate(1deg)}
+body[data-version="scrapbook"] .filter-btn[aria-pressed="true"]{background:#c24d76;border-color:#c24d76;color:#fff}
+body[data-version="scrapbook"] ol.chapters{gap:38px}
+body[data-version="scrapbook"] .chapter{position:relative;background:#fffdf6;padding:36px 26px 28px;overflow:visible}
+@media(min-width:640px){body[data-version="scrapbook"] .chapter{padding:38px 42px 30px}}
+body[data-version="scrapbook"] .chapter:nth-child(odd){transform:rotate(-.7deg)}
+body[data-version="scrapbook"] .chapter:nth-child(even){transform:rotate(.6deg)}
+body[data-version="scrapbook"] .chapter:nth-child(3n)::before{background:repeating-linear-gradient(45deg,rgb(168 216 190/.8) 0 10px,rgb(198 232 211/.8) 10px 20px);transform:translateX(-50%) rotate(2.5deg)}
+body[data-version="scrapbook"] .chapter:nth-child(3n+1)::before{background:repeating-linear-gradient(45deg,rgb(249 214 165/.85) 0 10px,rgb(253 230 193/.85) 10px 20px)}
+body[data-version="scrapbook"] .chapter .eyebrow{display:none}
+body[data-version="scrapbook"] .chapter h3{text-align:left;margin-top:0;font-family:var(--font-hand);font-size:2.6rem;line-height:1;color:#3d2a1e}
+body[data-version="scrapbook"] .chapter-meta{display:inline-block;text-align:left;margin-top:10px;padding:2px 10px;border:2px solid #c24d76;border-radius:4px;color:#c24d76;font-family:"Patrick Hand",sans-serif;letter-spacing:.12em;transform:rotate(-1.5deg)}
+body[data-version="scrapbook"] .chapter-body{font-family:"Patrick Hand",sans-serif;font-size:18px;line-height:1.6;color:#43301f}
+body[data-version="scrapbook"] .pullquote{text-align:left;font-family:var(--font-hand);font-size:2rem;color:#8c2f52}
+body[data-version="scrapbook"] .quote-who{font-family:"Patrick Hand",sans-serif;font-size:1rem;color:#8a6f57}
+body[data-version="scrapbook"] .interlude-page{background:radial-gradient(90% 70% at 50% 0%,rgb(194 77 118/.25),transparent 65%),linear-gradient(160deg,#3a2430,#211319 75%);border:1px solid #54303f;box-shadow:0 18px 40px rgb(43 26 18/.45);color:#f7e8d8}
+body[data-version="scrapbook"] .interlude-page h3{color:#fff3e2}
+body[data-version="scrapbook"] .interlude-meta{border-color:#f3a8c0;color:#f3a8c0}
+body[data-version="scrapbook"] .dark-body{color:#ecd9c8}
+body[data-version="scrapbook"] .break-line .quiet{font-family:var(--font-hand);font-size:1.4rem;color:#d8b48f}
+body[data-version="scrapbook"] .break-closing{font-family:var(--font-hand);font-size:1.8rem}
+body[data-version="scrapbook"] .plate{background:#fff;padding:14px 14px 6px;box-shadow:0 16px 36px rgb(93 63 35/.3)}
+body[data-version="scrapbook"] .plate:nth-child(odd){transform:rotate(-2deg)}
+body[data-version="scrapbook"] .plate:nth-child(even){transform:rotate(1.8deg)}
+body[data-version="scrapbook"] .plate-frame{border:0;outline:0;box-shadow:none}
+body[data-version="scrapbook"] .plate-no{display:none}
+body[data-version="scrapbook"] .plate-caption{font-family:var(--font-hand);font-size:1.7rem;text-align:center;color:#5b4232}
+body[data-version="scrapbook"] .plate-when{text-align:center;font-family:"Patrick Hand",sans-serif}
+body[data-version="scrapbook"] .lines-page{background:transparent;border:0;box-shadow:none;padding:0}
+body[data-version="scrapbook"] ul.lines{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:640px){body[data-version="scrapbook"] ul.lines{grid-template-columns:1fr 1fr}}
+body[data-version="scrapbook"] .line{position:relative;border:0!important;padding:30px 20px 22px;box-shadow:0 12px 26px rgb(93 63 35/.24)}
+body[data-version="scrapbook"] .line::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgb(255 255 255/.45);box-shadow:0 1px 4px rgb(93 63 35/.15)}
+body[data-version="scrapbook"] .line:nth-child(4n+1){background:#fff3a6;transform:rotate(-1.6deg)}
+body[data-version="scrapbook"] .line:nth-child(4n+2){background:#ffd9e4;transform:rotate(1.3deg)}
+body[data-version="scrapbook"] .line:nth-child(4n+3){background:#cdeeda;transform:rotate(-1deg)}
+body[data-version="scrapbook"] .line:nth-child(4n){background:#d3e7f7;transform:rotate(1.7deg)}
+body[data-version="scrapbook"] .line-heart{color:#c24d76}
+body[data-version="scrapbook"] .line-text{font-family:var(--font-hand);font-size:2rem;color:#43301f}
+body[data-version="scrapbook"] .line-text .highlight{background:none;padding:0;color:#43301f}
+body[data-version="scrapbook"] .line-from{font-family:"Patrick Hand",sans-serif;color:#7a5c3e;letter-spacing:.06em}
+body[data-version="scrapbook"] .end-title{font-family:var(--font-hand);font-size:3.2rem;color:#3d2a1e}
+body[data-version="scrapbook"] .end-sub{font-family:"Patrick Hand",sans-serif}
+body[data-version="scrapbook"] .end-hand{color:#c24d76}
+body[data-version="scrapbook"] .end-continue{font-family:"Patrick Hand",sans-serif;font-style:normal;color:#7a5c3e}
+
 </style>
 </head>
-<body>
+<body data-version="storybook">
+<nav class="version-nav" aria-label="Choose a version of this page">
+<div class="version-nav-inner">
+<span class="version-brand"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Samuel &amp; Celeste</span>
+<div class="version-switch" role="group" aria-label="Page version">
+<button type="button" class="version-btn" data-version-btn="original" aria-pressed="false">Original</button>
+<button type="button" class="version-btn" data-version-btn="scrapbook" aria-pressed="false">Scrapbook</button>
+<button type="button" class="version-btn" data-version-btn="storybook" aria-pressed="true">Storybook</button>
+</div>
+</div>
+</nav>
 <header class="cover-wrap">
 <div id="hearts" aria-hidden="true"></div>
 <div class="book-cover">
@@ -163,13 +355,13 @@ footer{padding-top:80px;text-align:center}
 <figcaption>Samuel &amp; Celeste, under the pink light</figcaption>
 </figure></div>
 <div class="cover-text">
-<p class="eyebrow">A true story</p>
-<h1>The Story of<br /><span class="italic">Samuel</span> <span class="amp">&amp;</span> <span class="italic">Celeste</span></h1>
+<p class="eyebrow" id="cover-eyebrow">A true story</p>
+<h1 id="cover-title">The Story of<br /><span class="italic">Samuel</span> <span class="amp">&amp;</span> <span class="italic">Celeste</span></h1>
 <div class="cover-ornament"><div class="ornament" aria-hidden="true"><span class="rule"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span class="rule"></span></div></div>
-<p class="cover-intro">Once upon a New Year’s Eve, a Bookie met his Pookie — and 1,517 messages later, the story is still being written.</p>
+<p class="cover-intro" id="cover-intro">Once upon a New Year’s Eve, a Bookie met his Pookie — and 1,517 messages later, the story is still being written.</p>
 <p class="cover-since">Getting to know each other, since New Year’s Eve</p>
 <div class="cover-cta">
-<a class="btn btn-primary" href="#our-story"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Begin reading</a>
+<a class="btn btn-primary" href="#our-story"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span id="cta-label">Begin reading</span></a>
 <a class="btn btn-gold" href="#today-phrase">Today’s phrase<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
 </div>
 <p class="cover-foot">Bookie &amp; Pookie · first hello, 31 December 2025</p>
@@ -179,7 +371,7 @@ footer{padding-top:80px;text-align:center}
 
 <main>
 <section id="today-phrase" class="bookmark-page" aria-label="Today’s Italian phrase for Celeste">
-<div class="phrase-head"><p class="eyebrow">Today’s page</p><p class="phrase-date" id="phrase-date"></p></div>
+<div class="phrase-head"><p class="eyebrow" id="phrase-eyebrow">Today’s page</p><p class="phrase-date" id="phrase-date"></p></div>
 <h2>An Italian phrase for Celeste</h2>
 <p class="phrase-sub">Celeste asked for a new Italian phrase every day — so here it is.</p>
 <div class="phrase-body" id="phrase-body" aria-live="polite" aria-atomic="true">
@@ -194,7 +386,7 @@ footer{padding-top:80px;text-align:center}
 </section>
 
 <section class="block" id="our-story" aria-label="How we met">
-<div class="section-head"><div class="ornament" aria-hidden="true"><span class="rule"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span class="rule"></span></div><p class="eyebrow">Chapter One</p><h2>How we met</h2>
+<div class="section-head"><div class="ornament" aria-hidden="true"><span class="rule"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span class="rule"></span></div><p class="eyebrow" id="story-eyebrow">Chapter One</p><h2>How we met</h2>
 <p class="intro">Where every good story begins — told from the messages themselves, the cute bits and the not-so-cute bits alike.</p></div>
 <div class="section-body">
 <dl class="stats">
@@ -213,8 +405,8 @@ footer{padding-top:80px;text-align:center}
 </section>
 
 <section class="block" aria-label="Our moments">
-<div class="section-head"><div class="ornament" aria-hidden="true"><span class="rule"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span class="rule"></span></div><p class="eyebrow">The Chapters</p><h2>Our moments</h2>
-<p class="intro">From fireworks to plot twist, in the order it happened — the sweet chapters, two quiet stretches, the honest bits, and everything between.</p></div>
+<div class="section-head"><div class="ornament" aria-hidden="true"><span class="rule"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span class="rule"></span></div><p class="eyebrow" id="moments-eyebrow">The Chapters</p><h2>Our moments</h2>
+<p class="intro" id="moments-intro">From fireworks to plot twist, in the order it happened — the sweet chapters, two quiet stretches, the honest bits, and everything between.</p></div>
 <div class="section-body">
 <div class="filters" role="group" aria-label="Filter moments">
 <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All of it (16)</button>
@@ -348,8 +540,8 @@ footer{padding-top:80px;text-align:center}
 </section>
 
 <section class="block" aria-label="Photos of us">
-<div class="section-head"><div class="ornament" aria-hidden="true"><span class="rule"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span class="rule"></span></div><p class="eyebrow">The Illustrations</p><h2>Photos of us</h2>
-<p class="intro">Every storybook needs its pictures — the two of you, bound in as plates with captions underneath.</p></div>
+<div class="section-head"><div class="ornament" aria-hidden="true"><span class="rule"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span class="rule"></span></div><p class="eyebrow" id="photos-eyebrow">The Illustrations</p><h2>Photos of us</h2>
+<p class="intro" id="photos-intro">Every storybook needs its pictures — the two of you, bound in as plates with captions underneath.</p></div>
 <div class="section-body">
 <ul class="plates">
 <li class="plate"><figure>
@@ -368,8 +560,8 @@ footer{padding-top:80px;text-align:center}
 </section>
 
 <section class="block" aria-label="Sweet one-liners">
-<div class="section-head"><div class="ornament" aria-hidden="true"><span class="rule"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span class="rule"></span></div><p class="eyebrow">Lines Worth Underlining</p><h2>Sweet one-liners</h2>
-<p class="intro">The real lines you’d underline in pencil — hers to you, yours to her — kept here so they never scroll away.</p></div>
+<div class="section-head"><div class="ornament" aria-hidden="true"><span class="rule"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span class="rule"></span></div><p class="eyebrow" id="lines-eyebrow">Lines Worth Underlining</p><h2>Sweet one-liners</h2>
+<p class="intro" id="lines-intro">The real lines you’d underline in pencil — hers to you, yours to her — kept here so they never scroll away.</p></div>
 <div class="section-body">
 <div class="book-page lines-page"><ul class="lines">
 <li class="line"><div class="line-heart"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><p class="line-text"><span class="highlight">“You are too”</span></p><p class="line-from">— Samuel, 26 Dec 2026</p></li>
@@ -775,6 +967,156 @@ var PHRASES = [
             });
           });
         });
+      })();
+    </script>
+  
+<script>
+      // Three versions of the same page — Original, Scrapbook, Storybook —
+      // switched in place from the sticky nav. Same photo, daily phrase,
+      // moments (both quiet stretches in their right places) and clip in
+      // every version; only the styling and a few headings change.
+      (function () {
+        var VERSIONS = {
+          storybook: {
+            title: "The Story of Samuel & Celeste",
+            coverEyebrow: "A true story",
+            coverTitle: 'The Story of<br /><span class="italic">Samuel</span> <span class="amp">&amp;</span> <span class="italic">Celeste</span>',
+            coverIntro: "Once upon a New Year’s Eve, a Bookie met his Pookie — and 1,517 messages later, the story is still being written.",
+            cta: "Begin reading",
+            phraseEyebrow: "Today’s page",
+            storyEyebrow: "Chapter One",
+            momentsEyebrow: "The Chapters",
+            momentsIntro: "From fireworks to plot twist, in the order it happened — the sweet chapters, two quiet stretches, the honest bits, and everything between.",
+            photosEyebrow: "The Illustrations",
+            photosIntro: "Every storybook needs its pictures — the two of you, bound in as plates with captions underneath.",
+            linesEyebrow: "Lines Worth Underlining",
+            linesIntro: "The real lines you’d underline in pencil — hers to you, yours to her — kept here so they never scroll away.",
+            filters: ["All of it (16)", "The sweet chapters", "The honest bits", "Milestones"],
+            endTitle: "The End",
+            endContinue: "to be continued, one chapter at a time…"
+          },
+          original: {
+            title: "Samuel & Celeste — Pookie",
+            coverEyebrow: "Bookie & Pookie",
+            coverTitle: 'Samuel <span class="amp">&amp;</span> Celeste',
+            coverIntro: "1,517 messages, one plot twist, and a new Italian phrase every single day. This is us.",
+            cta: "Our story",
+            phraseEyebrow: "Today’s phrase",
+            storyEyebrow: "How it started",
+            momentsEyebrow: "The timeline",
+            momentsIntro: "From fireworks to plot twist, in the order it happened — the sweet bits, two quiet stretches, the honest bits, and everything between.",
+            photosEyebrow: "Us",
+            photosIntro: "The two of us under pink light, and us and the kids, on repeat.",
+            linesEyebrow: "Keep these",
+            linesIntro: "The real lines from the chats — hers to you, yours to her — kept here so they never scroll away.",
+            filters: ["All of it (16)", "The sweet bits", "The honest bits", "Milestones"],
+            endTitle: "To be continued…",
+            endContinue: "…one message at a time"
+          },
+          scrapbook: {
+            title: "Samuel & Celeste — Our Scrapbook",
+            coverEyebrow: "Samuel & Celeste · since New Year’s Eve",
+            coverTitle: 'Our <span class="amp">Scrapbook</span>',
+            coverIntro: "Everything taped in: 1,517 messages, the quiet stretches, the plot twist — and a new Italian phrase pinned up every day.",
+            cta: "Flip through it",
+            phraseEyebrow: "Pinned up today",
+            storyEyebrow: "First page",
+            momentsEyebrow: "Taped in, in order",
+            momentsIntro: "From fireworks to plot twist, in the order it happened — the sweet pages, two quiet stretches, the honest bits, and everything between.",
+            photosEyebrow: "Polaroids",
+            photosIntro: "Us under pink light, and us and the kids on repeat — taped in so they stay.",
+            linesEyebrow: "Sticky notes",
+            linesIntro: "The real lines from the chats, stuck on the page so they never scroll away.",
+            filters: ["All the pages (16)", "The sweet pages", "The honest bits", "Milestones"],
+            endTitle: "More pages to come…",
+            endContinue: "…keep taping them in"
+          }
+        };
+        var els = {
+          coverEyebrow: document.getElementById("cover-eyebrow"),
+          coverTitle: document.getElementById("cover-title"),
+          coverIntro: document.getElementById("cover-intro"),
+          cta: document.getElementById("cta-label"),
+          phraseEyebrow: document.getElementById("phrase-eyebrow"),
+          storyEyebrow: document.getElementById("story-eyebrow"),
+          momentsEyebrow: document.getElementById("moments-eyebrow"),
+          momentsIntro: document.getElementById("moments-intro"),
+          photosEyebrow: document.getElementById("photos-eyebrow"),
+          photosIntro: document.getElementById("photos-intro"),
+          linesEyebrow: document.getElementById("lines-eyebrow"),
+          linesIntro: document.getElementById("lines-intro"),
+          endTitle: document.querySelector(".end-title"),
+          endContinue: document.querySelector(".end-continue")
+        };
+        var filterBtns = document.querySelectorAll(".filter-btn");
+        var metas = document.querySelectorAll(".chapter-meta");
+        var metaOriginals = [];
+        metas.forEach(function (m) { metaOriginals.push(m.textContent); });
+        var buttons = document.querySelectorAll("[data-version-btn]");
+        var current = "storybook";
+
+        function apply(version, updateHash) {
+          if (!VERSIONS[version]) version = "storybook";
+          var v = VERSIONS[version];
+          current = version;
+          document.body.setAttribute("data-version", version);
+          document.title = v.title;
+          els.coverEyebrow.textContent = v.coverEyebrow;
+          els.coverTitle.innerHTML = v.coverTitle;
+          els.coverIntro.textContent = v.coverIntro;
+          els.cta.textContent = v.cta;
+          els.phraseEyebrow.textContent = v.phraseEyebrow;
+          els.storyEyebrow.textContent = v.storyEyebrow;
+          els.momentsEyebrow.textContent = v.momentsEyebrow;
+          els.momentsIntro.textContent = v.momentsIntro;
+          els.photosEyebrow.textContent = v.photosEyebrow;
+          els.photosIntro.textContent = v.photosIntro;
+          els.linesEyebrow.textContent = v.linesEyebrow;
+          els.linesIntro.textContent = v.linesIntro;
+          els.endTitle.textContent = v.endTitle;
+          els.endContinue.textContent = v.endContinue;
+          filterBtns.forEach(function (b, i) { if (v.filters[i]) b.textContent = v.filters[i]; });
+          metas.forEach(function (m, i) {
+            var text = metaOriginals[i];
+            if (version !== "storybook") {
+              text = text.replace("a sweet chapter", "sweet")
+                         .replace("an honest chapter", "the honest bit")
+                         .replace("a milestone", "milestone");
+            }
+            m.textContent = text;
+          });
+          buttons.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-version-btn") === version ? "true" : "false");
+          });
+          if (updateHash && window.history && history.replaceState) {
+            history.replaceState(null, "", "#" + version);
+          }
+          document.body.classList.remove("version-in");
+          void document.body.offsetWidth;
+          document.body.classList.add("version-in");
+        }
+
+        buttons.forEach(function (b, i) {
+          b.addEventListener("click", function () {
+            apply(b.getAttribute("data-version-btn"), true);
+          });
+          b.addEventListener("keydown", function (e) {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            e.preventDefault();
+            var next = (i + (e.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length;
+            buttons[next].focus();
+            apply(buttons[next].getAttribute("data-version-btn"), true);
+          });
+        });
+
+        function fromHash() {
+          var h = (window.location.hash || "").replace("#", "");
+          if (VERSIONS[h] && h !== current) apply(h, false);
+          return !!VERSIONS[h];
+        }
+        window.addEventListener("hashchange", fromHash);
+        // Storybook is the default; #original / #scrapbook open that version.
+        if (!fromHash()) apply("storybook", false);
       })();
     </script>
   </body>
